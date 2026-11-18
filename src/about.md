@@ -15,7 +15,7 @@ I chose a technical track at gymnasium (upper secondary school) and finished it 
 
 ## Media Technology
 
-In 2023 I started a bachelor's in Media Technology at KTH. It suited me because it mixed programming and math with design and the creative side of things. It also focused somewhat on machine learning, which later became a larger interest of mine.
+In 2023 I started a bachelor's in Media Technology at KTH (Royal Institute of Technology). It suited me because it mixed programming and math with design and the creative side of things. It also focused somewhat on machine learning, which later became a larger interest of mine.
 
 ## Finding data and machine learning
 
