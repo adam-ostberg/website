@@ -15,9 +15,9 @@ Client work for Prebona. I'm the only developer, so the architecture, database, 
 
 ## Background
 
-Prebona's sellers, like many others, weren't keeping their CRM (Salesforce) up to date. The information is there in emails, meeting notes, PDF quotes and individual Excel files, but getting it into the CRM means opening four records and typing it all in again. So it doesn't get done, the pipeline goes stale, and nobody trusts the forecast.
+Prebona's sellers didn't enjoy working in their CRM (Salesforce), and keeping it up to date took time away from actual selling. The information was already there in emails, meeting notes, PDF quotes and Excel files, but getting it into the CRM meant opening four records and typing it all in again.
 
-Prebona needed a CRM their sellers would keep up to date and work in with as little friction as possible. I built a replacement from scratch, with accounts, contacts, deals in a configurable pipeline, activities, reports and Google Calendar sync. On top of that sits an agentic AI layer that does the data entry for them.
+Prebona wanted a CRM their sellers would enjoy working in, with as little manual data entry as possible. I built a replacement from scratch, with accounts, contacts, deals in a configurable pipeline, activities, reports and Google Calendar sync. On top of that sits an agentic AI layer that does the data entry for them.
 
 ## What the agents do
 
