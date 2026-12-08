@@ -57,6 +57,8 @@ When a company moves its old customer list into the CRM, the AI looks at the spr
 
 A company has to be able to trust an agent with its customer data, and that shaped a lot of the design here.
 
+{% include "diagrams/agent-apply.svg" %}
+
 - **The AI suggests, people decide.** The AI never writes a CRM record. Its suggestions are stored in their own table, and only a person clicking *Apply* changes anything. Applying goes through a database function that writes only the columns each kind of suggestion is allowed to touch, refuses if the record changed after the suggestion was made (so it never overwrites a colleague's newer edit), and does everything in one transaction with every business rule enforced.
 - **Every suggestion shows its evidence.** Each one carries a quote from the source text and the record's values at the time, so the seller sees why it's suggested and what will change.
 - **The agent only has the user's permissions.** When a seller drops a note, the agent runs with that seller's login, so Row Level Security limits what it can even see. The database never returns another organization's data to it. Email has no logged-in user, so that path runs as a service account that can only create Inbox items for the organization the address belongs to.

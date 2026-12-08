@@ -1,0 +1,34 @@
+<figure class="diagram">
+<svg viewBox="0 0 400 508" role="img" aria-labelledby="agent-apply-title agent-apply-desc">
+  <title id="agent-apply-title">How a note becomes a change in the CRM</title>
+  <desc id="agent-apply-desc">A note or email goes to the AI agent, which loops over search_crm and get_record to look up the CRM. It calls submit_proposals, and the suggestions are stored in their own table, each with a quote as evidence. That is as far as the AI can go. A seller reviews the suggestions and clicks Apply, which runs a database function that writes only the allowed columns and refuses records that changed in the meantime. The change lands in the CRM records, and the audit log shows it as Name via Inbox.</desc>
+  <rect class="box" x="1" y="1" width="398" height="58" rx="6"/>
+  <text class="title" x="15" y="26">Note or email</text>
+  <text class="sub" x="15" y="46">meeting notes, a thread, a PDF quote</text>
+  <line class="line" x1="200" y1="59" x2="200" y2="96"/>
+  <polygon class="head" points="200,103 195,95 205,95"/>
+  <rect class="box" x="1" y="103" width="398" height="58" rx="6"/>
+  <text class="title" x="15" y="128">AI agent</text>
+  <text class="sub" x="15" y="148">loops over search_crm and get_record</text>
+  <line class="line" x1="200" y1="161" x2="200" y2="198"/>
+  <polygon class="head" points="200,205 195,197 205,197"/>
+  <text class="label" x="212" y="187">submit_proposals</text>
+  <rect class="box" x="1" y="205" width="398" height="58" rx="6"/>
+  <text class="title" x="15" y="230">Suggestions</text>
+  <text class="sub" x="15" y="250">own table, each with a quote as evidence</text>
+  <line class="divider" x1="1" y1="305" x2="399" y2="305"/>
+  <text class="label" x="15" y="296">AI suggests</text>
+  <text class="label" x="15" y="324">people decide</text>
+  <line class="line" x1="200" y1="263" x2="200" y2="340"/>
+  <polygon class="head" points="200,347 195,339 205,339"/>
+  <text class="label" x="212" y="324">seller clicks Apply</text>
+  <rect class="box" x="1" y="347" width="398" height="58" rx="6"/>
+  <text class="title" x="15" y="372">Database function</text>
+  <text class="sub" x="15" y="392">allowed columns only, refuses stale records</text>
+  <line class="line" x1="200" y1="405" x2="200" y2="442"/>
+  <polygon class="head" points="200,449 195,441 205,441"/>
+  <rect class="box box-end" x="1" y="449" width="398" height="58" rx="6"/>
+  <text class="title" x="15" y="474">CRM records</text>
+  <text class="sub" x="15" y="494">audit log shows "Name via Inbox"</text>
+</svg>
+</figure>

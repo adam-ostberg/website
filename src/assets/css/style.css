@@ -275,6 +275,7 @@ main > h1 { margin-bottom: 2rem; }
 .diagram .label { fill: var(--muted); font: 12px var(--mono); }
 .diagram .line { stroke: var(--muted); stroke-width: 1.5; }
 .diagram .head { fill: var(--muted); }
+.diagram .divider { stroke: var(--muted); stroke-dasharray: 3 5; }
 /* Sized image, written as {% image src, alt, width, caption %}. Goes full width on phones,
    where a narrow image would be too small to read. */
 .figure { width: var(--w, auto); max-width: 100%; margin: 1.5rem auto; }
