@@ -258,7 +258,6 @@ main > h1 { margin-bottom: 2rem; }
 /* ---------- Project page ---------- */
 .back { font-size: 0.9rem; margin-bottom: 1.5rem; }
 .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-.lede { font-size: 1.1rem; }
 .links { margin-bottom: 2.5rem; font-weight: 500; }
 /* Callout, written as {% note %}...{% endnote %} in a project's markdown. */
 .note { margin: 0 0 1rem; padding: 0.9rem 1.1rem; background: var(--note-bg); border-left: 4px solid var(--note-bar); border-radius: 4px; }
@@ -270,6 +269,8 @@ main > h1 { margin-bottom: 2rem; }
 .figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; font-style: italic; text-align: center; }
 @media (max-width: 34rem) { .figure { width: auto; } }
 .prose h2 { font-size: 1rem; letter-spacing: 0.08em; margin-top: 2.5rem; }
+/* Headings inside project and blog post articles use the text color, not the structure accent. */
+.project .prose h2 { color: var(--fg); }
 
 /* Project switcher (left) and "On this page" outline (right). They sit on the page background
    either side of the sheet, so they only show when the margins are wide enough to hold them. */
