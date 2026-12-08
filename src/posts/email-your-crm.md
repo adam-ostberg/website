@@ -1,11 +1,11 @@
 ---
 title: "Email your CRM: forwarding emails to an AI inbox"
 date: 2026-12-08
-summary: How I let sellers forward emails to a CRM I built, and how it checks that an email really comes from who it says.
+summary: How I let the sales team forward emails to a CRM I built, and how it checks that an email really comes from who it says.
 shortTitle: Email your CRM
 ---
 
-The [sales CRM I built for Prebona](/projects/prebona-crm/) has an Inbox: paste in meeting notes or an email, and an AI agent suggests updates that a seller reviews and applies. Pasting still means switching to the CRM, though, so the next step was to let sellers just send an email, which they already do all day. Forward a customer thread, or BCC the CRM when you reply, and a few seconds later it's in your Inbox with suggestions waiting.
+The [sales CRM I built for Prebona](/projects/prebona-crm/) has an Inbox: paste in meeting notes or an email, and an AI agent suggests updates that a salesperson reviews and applies. Pasting still means switching to the CRM, though, so the next step was to let salespeople just send an email, which they already do all day. Forward a customer thread, or BCC the CRM when you reply, and a few seconds later it's in your Inbox with suggestions waiting.
 
 It's my favorite feature in the app. The AI side is covered on the [project page](/projects/prebona-crm/), so this post is about the other half of the work, which was making sure an email really comes from the person it claims to be from.
 
@@ -19,7 +19,7 @@ The Worker is deliberately dumb. It parses the email with [postal-mime](https://
 
 ## Is this email really from that person?
 
-The `From:` header is just text, so anyone can send an email claiming to be your top seller. Luckily the email world has mostly solved this. When Cloudflare receives a message it checks SPF, DKIM and DMARC and adds the result as a header:
+The `From:` header is just text, so anyone can send an email claiming to be your top salesperson. Luckily the email world has mostly solved this. When Cloudflare receives a message it checks SPF, DKIM and DMARC and adds the result as a header:
 
 ```
 Authentication-Results: mx.cloudflare.net;
@@ -39,10 +39,10 @@ A verified sender is only half the answer. One Postgres function takes the `To` 
 
 ## Running without a user
 
-When a seller pastes a note in the app, the AI runs with that seller's login, so Row Level Security limits everything it can see. An email has no logged-in user, so the function has to run as the service role, which bypasses RLS. I didn't love that, so I kept what it can do small:
+When a salesperson pastes a note in the app, the AI runs with that salesperson's login, so Row Level Security limits everything it can see. An email has no logged-in user, so the function has to run as the service role, which bypasses RLS. I didn't love that, so I kept what it can do small:
 
 - Every lookup the AI makes takes the organization id as an explicit argument.
-- It never writes CRM records, only one Inbox item owned by the seller plus suggestions. Applying them goes through the normal app as the real user.
+- It never writes CRM records, only one Inbox item owned by the salesperson plus suggestions. Applying them goes through the normal app as the real user.
 - A unique constraint on the Message-ID turns a retried delivery into a no-op.
 
-From there the email goes through the same AI pipeline as a pasted note. The only addition is a paragraph of context: who forwarded it, that the seller and the Inbox address aren't customer contacts, and that the email should be dated from when it was sent rather than forwarded.
+From there the email goes through the same AI pipeline as a pasted note. The only addition is a paragraph of context: who forwarded it, that the salesperson and the Inbox address aren't customer contacts, and that the email should be dated from when it was sent rather than forwarded.

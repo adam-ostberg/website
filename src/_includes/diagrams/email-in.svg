@@ -1,9 +1,9 @@
 <figure class="diagram">
 <svg viewBox="0 0 400 366" role="img" aria-labelledby="email-in-title email-in-desc">
   <title id="email-in-title">How an email reaches the CRM Inbox</title>
-  <desc id="email-in-desc">A seller sends an email to acme@in.example.com. A Cloudflare Email Worker parses it and posts it as JSON with a shared secret to the Edge Function inbound-email, which checks the sender and organization. A verified member's email becomes an Inbox item that goes through the same AI pipeline as pasted notes. Anything that fails the checks is dropped silently, with no bounce, and the reason is logged.</desc>
+  <desc id="email-in-desc">A salesperson sends an email to acme@in.example.com. A Cloudflare Email Worker parses it and posts it as JSON with a shared secret to the Edge Function inbound-email, which checks the sender and organization. A verified member's email becomes an Inbox item that goes through the same AI pipeline as pasted notes. Anything that fails the checks is dropped silently, with no bounce, and the reason is logged.</desc>
   <rect class="box" x="1" y="1" width="398" height="58" rx="6"/>
-  <text class="title" x="15" y="26">Seller</text>
+  <text class="title" x="15" y="26">Salesperson</text>
   <text class="sub" x="15" y="46">forwards a thread or BCCs the CRM</text>
   <line class="line" x1="200" y1="59" x2="200" y2="96"/>
   <polygon class="head" points="200,103 195,95 205,95"/>
