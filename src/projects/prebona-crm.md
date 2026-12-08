@@ -1,8 +1,9 @@
 ---
 title: An agentic sales CRM for Prebona
 date: 2026-12-01
+end: present
 summary: Built a sales CRM with an agentic AI layer that turns meeting notes, emails and PDF quotes into suggested updates that a seller reviews and applies.
-stack: [Claude API, AI agents, React, TypeScript, Supabase, Cloudflare Workers]
+stack: [Claude API, AI agents, TypeScript, React, PostgreSQL, Supabase]
 featured: true
 image: /assets/img/PrebonaCRM.webp
 imageAlt: A deal page in the Prebona CRM, with its pipeline stages and activity timeline
@@ -10,7 +11,7 @@ links:
   blog post: /blog/email-your-crm/
 ---
 {% note %}
-Client work for Prebona. I'm the only developer, so the architecture, database, AI agents and frontend are all built by me. **In daily use by Prebona's sales team.**
+Client work for Prebona. I'm the only developer and still develop and maintain it, so the architecture, database, AI agents and frontend are all built by me. **In daily use by Prebona's sales team.**
 {% endnote %}
 
 ## Background

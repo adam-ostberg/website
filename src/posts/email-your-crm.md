@@ -1,7 +1,7 @@
 ---
 title: "Email your CRM: forwarding emails to an AI inbox"
 date: 2026-12-08
-summary: How I let sellers forward emails to a CRM I'm building, and how it checks that an email really comes from who it says.
+summary: How I let sellers forward emails to a CRM I built, and how it checks that an email really comes from who it says.
 shortTitle: Email your CRM
 ---
 
