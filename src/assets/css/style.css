@@ -258,11 +258,23 @@ main > h1 { margin-bottom: 2rem; }
 /* ---------- Project page ---------- */
 .back { font-size: 0.9rem; margin-bottom: 1.5rem; }
 .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-.lede { font-size: 1.1rem; }
 .links { margin-bottom: 2.5rem; font-weight: 500; }
 /* Callout, written as {% note %}...{% endnote %} in a project's markdown. */
 .note { margin: 0 0 1rem; padding: 0.9rem 1.1rem; background: var(--note-bg); border-left: 4px solid var(--note-bar); border-radius: 4px; }
 .note > :last-child { margin-bottom: 0; }
+/* Inline SVG diagram, from {% include "diagrams/x.svg" %}. Drawn with the page's own colors,
+   so it follows light and dark mode. */
+.diagram { margin: 1.5rem 0; }
+.diagram svg { display: block; width: 100%; max-width: 27.5rem; height: auto; margin: 0 auto; }
+.diagram .box { fill: var(--card-bg); stroke: var(--rule); }
+.diagram .box-end { fill: var(--note-bg); stroke: var(--note-bar); }
+.diagram .box-drop { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; }
+.diagram .title { fill: var(--fg); font: 600 15px var(--font); }
+.diagram .title-sm { font-size: 14px; }
+.diagram .sub { fill: var(--muted); font: 13px var(--font); }
+.diagram .label { fill: var(--muted); font: 12px var(--mono); }
+.diagram .line { stroke: var(--muted); stroke-width: 1.5; }
+.diagram .head { fill: var(--muted); }
 /* Sized image, written as {% image src, alt, width, caption %}. Goes full width on phones,
    where a narrow image would be too small to read. */
 .figure { width: var(--w, auto); max-width: 100%; margin: 1.5rem auto; }
@@ -270,6 +282,8 @@ main > h1 { margin-bottom: 2rem; }
 .figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; font-style: italic; text-align: center; }
 @media (max-width: 34rem) { .figure { width: auto; } }
 .prose h2 { font-size: 1rem; letter-spacing: 0.08em; margin-top: 2.5rem; }
+/* Headings inside project and blog post articles use the text color, not the structure accent. */
+.project .prose h2 { color: var(--fg); }
 
 /* Project switcher (left) and "On this page" outline (right). They sit on the page background
    either side of the sheet, so they only show when the margins are wide enough to hold them. */

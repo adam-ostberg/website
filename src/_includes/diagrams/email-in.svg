@@ -1,0 +1,33 @@
+<figure class="diagram">
+<svg viewBox="0 0 400 366" role="img" aria-labelledby="email-in-title email-in-desc">
+  <title id="email-in-title">How an email reaches the CRM Inbox</title>
+  <desc id="email-in-desc">A seller sends an email to acme@in.example.com. A Cloudflare Email Worker parses it and posts it as JSON with a shared secret to the Edge Function inbound-email, which checks the sender and organization. A verified member's email becomes an Inbox item that goes through the same AI pipeline as pasted notes. Anything that fails the checks is dropped silently, with no bounce, and the reason is logged.</desc>
+  <rect class="box" x="1" y="1" width="398" height="58" rx="6"/>
+  <text class="title" x="15" y="26">Seller</text>
+  <text class="sub" x="15" y="46">forwards a thread or BCCs the CRM</text>
+  <line class="line" x1="200" y1="59" x2="200" y2="96"/>
+  <polygon class="head" points="200,103 195,95 205,95"/>
+  <text class="label" x="212" y="85">acme@in.example.com</text>
+  <rect class="box" x="1" y="103" width="398" height="58" rx="6"/>
+  <text class="title" x="15" y="128">Cloudflare Email Worker</text>
+  <text class="sub" x="15" y="148">parses the raw email</text>
+  <line class="line" x1="200" y1="161" x2="200" y2="198"/>
+  <polygon class="head" points="200,205 195,197 205,197"/>
+  <text class="label" x="212" y="187">JSON + shared secret</text>
+  <rect class="box" x="1" y="205" width="398" height="58" rx="6"/>
+  <text class="title" x="15" y="230">Edge Function inbound-email</text>
+  <text class="sub" x="15" y="250">checks sender and organization</text>
+  <line class="line" x1="120" y1="263" x2="120" y2="300"/>
+  <polygon class="head" points="120,307 115,299 125,299"/>
+  <text class="label" x="132" y="289">verified member</text>
+  <line class="line" x1="329" y1="263" x2="329" y2="300"/>
+  <polygon class="head" points="329,307 324,299 334,299"/>
+  <text class="label" x="341" y="289">fails</text>
+  <rect class="box box-end" x="1" y="307" width="238" height="58" rx="6"/>
+  <text class="title" x="15" y="332">Inbox item</text>
+  <text class="sub" x="15" y="352">goes to the AI pipeline</text>
+  <rect class="box box-drop" x="259" y="307" width="140" height="58" rx="6"/>
+  <text class="title title-sm" x="271" y="332">Dropped silently</text>
+  <text class="sub" x="271" y="352">no bounce, logged</text>
+</svg>
+</figure>
