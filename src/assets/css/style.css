@@ -95,7 +95,7 @@ body {
   padding: 2.25rem 3.5rem 2.5rem;
   background: var(--bg);
   border-inline: 1px solid var(--rule);
-  box-shadow: var(--shadow);
+  /* box-shadow: var(--shadow); */
 }
 /* On phones the sheet goes edge to edge, so no width is lost. */
 @media (max-width: 40rem) {
