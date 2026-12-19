@@ -8,24 +8,38 @@
   font-display: swap;
 }
 
+/* IBM Plex Sans, self-hosted (OFL, see assets/fonts/IBM-Plex-Sans-OFL.txt). Latin subset, variable weight. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* ---------- Tokens ---------- */
-/* Two colors, one job each: --accent = clickable, --accent-2 = structure (section headings). */
 :root {
   --page-bg: #e4e8ec;   /* around the content */
   --bg: #fcfdfe;        /* the content sheet */
-  --fg: #161b22;
+  --fg: #303740;
   --muted: #57606a;
   --rule: #d5dbe1;
   --accent: #2c55d4;
-  --accent-2: #4b5d73;
+  --heading: #161b22;
   --code-bg: #eef1f4;
   --card-bg: #f1f4f7;
   --note-bg: #edf4fc;
   --note-bar: #5aa9f5;
-  --card-hover: #e8ecf1;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px rgb(0 0 0 / 0.05);
 
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --name-font: "Caveat", var(--font);
   --measure: 42rem;
@@ -34,7 +48,7 @@
   --side-gap: 2rem;
 
   /* Vertical rhythm: one gap between sections, one between items. */
-  --section-gap: 4rem;
+  --section-gap: 3.5rem;
   --item-gap: 1.75rem;
 }
 
@@ -43,15 +57,14 @@
     --page-bg: #06080b;
     --bg: #171d25;
     --fg: #e3e8ee;
-    --muted: #9aa5b1;
+    --muted: #adb8c5;
     --rule: #394350;
     --accent: #8aa8ff;
-    --accent-2: #a9b6c6;
+    --heading: #f3f5f8;
     --code-bg: #232b36;
     --card-bg: #232b36;
     --note-bg: #1b2d44;
     --note-bar: #4a90d9;
-    --card-hover: #2d3745;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.35);
   }
 }
@@ -59,15 +72,14 @@
   --page-bg: #06080b;
   --bg: #171d25;
   --fg: #e3e8ee;
-  --muted: #9aa5b1;
+  --muted: #adb8c5;
   --rule: #394350;
   --accent: #8aa8ff;
-  --accent-2: #a9b6c6;
+  --heading: #f3f5f8;
   --code-bg: #232b36;
   --card-bg: #232b36;
   --note-bg: #1b2d44;
   --note-bar: #4a90d9;
-  --card-hover: #2d3745;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.35);
 }
 
@@ -82,7 +94,7 @@ body {
   padding: 0 1rem;
   background: var(--page-bg);
   color: var(--fg);
-  font: 17px/1.65 var(--font);
+  font: 1.0625rem/1.6 var(--font);
 }
 
 /* The content sits on a lighter sheet, set off from the page background at the sides
@@ -103,19 +115,18 @@ body {
   .sheet { padding: 1.5rem 1rem 2.5rem; border: 0; box-shadow: none; }
 }
 
-h1, h2, h3 { line-height: 1.2; }
-h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.5rem; }
-h2 {
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent-2);
-  margin: 0 0 1.5rem;
+h1, h2, h3 {
+  color: var(--heading);
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
 }
-h3 { font-size: 1rem; font-weight: 600; }
+h1 { font-size: clamp(1.75rem, 4vw, 2rem); margin: 0 0 .65rem; }
+h2 { font-size: 1.375rem; margin: 0 0 1.125rem; }
+h3 { font-size: 1.1875rem; margin: 1.75rem 0 .65rem; }
 
 p { margin: 0 0 1rem; }
+.intro strong, .project-cards strong { font-weight: 500; font-style: italic; color: var(--heading); }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -127,7 +138,7 @@ code { background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 3px; }
 pre { background: var(--code-bg); padding: 1rem; overflow-x: auto; border-radius: 4px; }
 pre code { background: none; padding: 0; }
 
-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 0 0 1rem; display: block; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; margin: 0 0 1rem; display: block; overflow-x: auto; }
 th, td { text-align: left; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--rule); }
 
 .muted { color: var(--muted); }
@@ -152,18 +163,19 @@ main > h1 { margin-bottom: 2rem; }
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.75rem;
 }
-.site-name { color: var(--fg); font-family: var(--name-font); font-weight: 600; font-size: 1.5rem; line-height: 1; }
+.site-name { color: var(--heading); font-family: var(--name-font); font-weight: 600; font-size: 1.5rem; line-height: 1; }
 .site-header .nosnippet { display: contents; }
-.site-header nav { display: flex; gap: 1.25rem; align-items: center; }
+.site-header nav { font-size: 1rem; display: flex; gap: 1.25rem; align-items: center; }
 .site-header nav a { color: var(--muted); }
-.site-header nav a[aria-current="page"] { color: var(--fg); }
-/* Four tabs + the toggle must fit next to the name on a 375px phone. */
+.site-header nav a[aria-current="page"] { color: var(--heading); font-weight: 500; }
+/* On narrow screens the navigation can wrap below the name. */
 @media (max-width: 30rem) {
-  .site-header { gap: 0.75rem; }
+  .site-header { gap: 0.75rem; margin-bottom: 2rem; }
   .site-name { white-space: nowrap; font-size: 1.3rem; }
-  .site-header nav { gap: 0.75rem; font-size: 0.9rem; }
+  .site-header nav { margin-left: auto; flex-wrap: wrap; gap: 0.65rem; font-size: 0.875rem; }
 }
 
 .theme-toggle {
@@ -193,26 +205,27 @@ main > h1 { margin-bottom: 2rem; }
 
 /* ---------- Hero ---------- */
 .intro h1 { font-family: var(--name-font); font-size: 3.25rem; font-weight: 600; letter-spacing: 0; line-height: 1; margin-bottom: 0.6rem; }
-.intro .tagline { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.25rem; }
-.contact { margin-top: 1.25rem; font-weight: 500; }
+.intro .tagline { color: var(--muted); font-size: 1.0625rem; margin-bottom: 1.25rem; }
+.contact { font-size: 1rem; margin-top: 1.25rem; font-weight: 500; }
 
 /* ---------- Lists ---------- */
 .inline { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 
 .rows { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--item-gap); }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.row-title { font-weight: 600; }
+.row-title { font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+.entries .row-title { color: var(--heading); }
 .row-date { color: var(--muted); font-size: 0.875rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .row-note { margin: 0.25rem 0 0; }
-.more { margin-top: var(--item-gap); font-size: 0.9rem; }
+.more { margin-top: var(--item-gap); font-size: 0.9375rem; }
 
 /* Education / experience / leadership: title + date, organisation underneath, then a softer
    description, so each entry reads title → where → what. */
 .entries { gap: 2.25rem; }
 .entries .row { line-height: 1.35; }
-.row-org { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.9rem; }
-.entries .row-note { margin-top: 0.45rem; font-size: 0.95rem; line-height: 1.55; }
-.row-bullets { list-style: disc; margin: 0.45rem 0 0; padding-left: 1.1rem; font-size: 0.95rem; line-height: 1.55; }
+.row-org { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.9375rem; }
+.entries .row-note { margin-top: 0.45rem; font-size: 1rem; line-height: 1.55; }
+.row-bullets { list-style: disc; margin: 0.45rem 0 0; padding-left: 1.1rem; font-size: 1rem; line-height: 1.55; }
 .row-bullets li + li { margin-top: 0.2rem; }
 .row-bullets li::marker { color: var(--muted); }
 
@@ -221,7 +234,7 @@ main > h1 { margin-bottom: 2rem; }
 .org-logo { display: flex; align-items: center; justify-content: center; width: 3.25rem; aspect-ratio: 1; border-radius: 4px; }
 .org-logo img { height: 66%; width: auto; display: block; }
 
-.row-meta { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.85rem; }
+.row-meta { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.875rem; }
 
 /* Optional project image (front matter `image:`). Size via --thumb-w. */
 .rows > li.has-thumb { display: grid; grid-template-columns: var(--thumb-w) 1fr; gap: 1.25rem; align-items: start; }
@@ -230,35 +243,36 @@ main > h1 { margin-bottom: 2rem; }
 @media (max-width: 34rem) {
   .rows > li.has-thumb { grid-template-columns: 1fr; gap: 0.85rem; }
   .thumb { aspect-ratio: 16 / 9; }
+  .row { flex-wrap: wrap; gap: .15rem .75rem; }
 }
 
-/* Projects sit on soft grey cards; the cards separate them, so the gap between can be tighter. */
-.project-cards { gap: 0.875rem; }
-.project-cards > li { position: relative; background: var(--card-bg); border-radius: 8px; padding: 1.1rem 1.25rem; transition: background-color 0.15s; }
+/* Extend the hover area into the whitespace without indenting project content. */
+.project-cards { gap: 2.5rem; }
+.project-cards > li { position: relative; padding: .75rem; margin: -.75rem; }
+.project-cards .row-note { font-size: 1rem; line-height: 1.55; }
 
 /* Whole card is clickable: the title link's ::after covers the card. */
 .card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.project-cards > li.is-link:hover { background: var(--card-hover); }
-.project-cards > li.is-link:hover .card-link { text-decoration: underline; }
-/* Extra links on a card sit above the stretched title link so they stay clickable. */
-.card-links { position: relative; z-index: 1; width: fit-content; margin-top: 0.6rem; font-size: 0.9rem; font-weight: 500; }
-.card-link:focus-visible { outline: none; }
-.project-cards > li:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 34rem) {
-  .project-cards > li { padding: 0.9rem; }
+@media (hover: hover) {
+  .project-cards > li.is-link:hover { background-color: var(--card-bg); }
+  .card-link:hover { text-decoration: underline; }
 }
+/* Extra links on a card sit above the stretched title link so they stay clickable. */
+.card-links { position: relative; z-index: 1; width: fit-content; margin-top: 0.6rem; font-size: 0.9375rem; font-weight: 500; }
+.card-link:focus-visible { outline: none; }
+.project-cards > li:has(.card-link:focus-visible) { background-color: var(--card-bg); outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .skills { display: grid; grid-template-columns: max-content 1fr; gap: 0.9rem 1.5rem; margin: 0; align-items: baseline; }
-.skills dt { color: var(--muted); font-size: 0.9rem; }
-.skills dd { margin: 0; font-size: 0.95rem; }
+.skills dt { color: var(--muted); font-size: 0.9375rem; }
+.skills dd { margin: 0; font-size: 1rem; }
 @media (max-width: 30rem) {
   .skills { grid-template-columns: 1fr; gap: 0.4rem; }
   .skills dd { margin-bottom: 0.6rem; }
 }
 
 /* ---------- Project page ---------- */
-.back { font-size: 0.9rem; margin-bottom: 1.5rem; }
-.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+.back { font-size: 0.9375rem; margin-bottom: 1.5rem; }
+.meta { color: var(--muted); font-size: 0.9375rem; margin-bottom: 1.5rem; }
 .links { margin-bottom: 2.5rem; font-weight: 500; }
 /* Callout, written as {% note %}...{% endnote %} in a project's markdown. */
 .note { margin: 0 0 1rem; padding: 0.9rem 1.1rem; background: var(--note-bg); border-left: 4px solid var(--note-bar); border-radius: 4px; }
@@ -270,7 +284,7 @@ main > h1 { margin-bottom: 2rem; }
 .diagram .box { fill: var(--card-bg); stroke: var(--rule); }
 .diagram .box-end { fill: var(--note-bg); stroke: var(--note-bar); }
 .diagram .box-drop { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; }
-.diagram .title { fill: var(--fg); font: 600 15px var(--font); }
+.diagram .title { fill: var(--fg); font: 500 15px var(--font); }
 .diagram .title-sm { font-size: 14px; }
 .diagram .sub { fill: var(--muted); font: 13px var(--font); }
 .diagram .label { fill: var(--muted); font: 12px var(--mono); }
@@ -281,19 +295,18 @@ main > h1 { margin-bottom: 2rem; }
    where a narrow image would be too small to read. */
 .figure { width: var(--w, auto); max-width: 100%; margin: 1.5rem auto; }
 .figure img { display: block; width: 100%; }
-.figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; font-style: italic; text-align: center; }
+.figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9375rem; font-style: italic; text-align: center; }
 @media (max-width: 34rem) { .figure { width: auto; } }
-.prose h2 { font-size: 1rem; letter-spacing: 0.08em; margin-top: 2.5rem; }
-/* Headings inside project and blog post articles use the text color, not the structure accent. */
-.project .prose h2 { color: var(--fg); }
+.prose h2 { margin: 2.25rem 0 .75rem; }
+.prose p, .intro p { text-wrap: pretty; }
 
 /* Project switcher (left) and "On this page" outline (right). They sit on the page background
    either side of the sheet, so they only show when the margins are wide enough to hold them. */
-.side-label { margin: 0 0 0.75rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-2); }
+.side-label { margin: 0 0 0.75rem; font-size: 1rem; font-weight: 500; color: var(--heading); }
 .side-nav ul, .toc ul { list-style: none; margin: 0; padding: 0; font-size: 0.875rem; line-height: 1.4; }
 .side-nav a { display: block; }
 .side-nav li + li { margin-top: 0.6rem; }
-.side-nav a[aria-current="page"] { font-weight: 600; }
+.side-nav a[aria-current="page"] { color: var(--heading); font-weight: 500; }
 
 .toc ul { border-left: 1px solid var(--rule); }
 .toc a { display: block; color: var(--muted); padding: 0.25rem 0 0.25rem 0.85rem; margin-left: -1px; border-left: 2px solid transparent; }
@@ -333,8 +346,9 @@ main > h1 { margin-bottom: 2rem; }
 .about .prose > p:nth-of-type(-n+2) { grid-column: 2; }
 .about .prose > h2:first-of-type { margin-top: 0; }
 /* object-fit crops the original so the strangers at its edges mostly drop out. */
-/* contain: size keeps the image's own height out of the row sizing; the text sets the height. */
-.about .prose > .portrait { grid-column: 1; grid-row: 1 / span 3; align-self: stretch; width: 100%; contain: size; object-fit: cover; object-position: 50% 0; margin-bottom: 1rem; border-radius: 8px; border: 1px solid var(--rule); background: var(--code-bg); }
+/* contain: size and aspect-ratio: auto keep the image's own height out of the row sizing (the width/height
+   attributes would otherwise give it one); the text sets the height. */
+.about .prose > .portrait { grid-column: 1; grid-row: 1 / span 3; align-self: stretch; width: 100%; contain: size; aspect-ratio: auto; object-fit: cover; object-position: 50% 0; margin-bottom: 1rem; border-radius: 8px; border: 1px solid var(--rule); background: var(--code-bg); }
 @media (max-width: 34rem) {
   .about .prose { display: block; }
   .about .prose > .portrait { display: block; contain: none; width: 100%; max-width: 12rem; height: auto; aspect-ratio: 2 / 3; margin: 0 0 1.5rem; }

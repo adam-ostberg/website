@@ -16,6 +16,7 @@
         <span class="row-date">{{ p.date | yearRange(p.data.end) }}</span>
       </div>
       {%- if p.data.summary %}<p class="row-note">{{ p.data.summary }}</p>{% endif %}
+      {%- if p.data.result %}<p class="row-note"><strong>{{ p.data.result }}</strong></p>{% endif %}
       {%- if p.data.stack %}<p class="row-meta">{{ p.data.stack | join(" · ") }}</p>{% endif %}
       {%- if p.data.links %}
       <ul class="inline card-links">

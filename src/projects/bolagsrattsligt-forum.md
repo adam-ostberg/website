@@ -2,7 +2,8 @@
 title: Bolagsrättsligt Forum
 date: 2021-03-09
 end: 2026-01-01
-summary: Designed, built and maintained the website and sign-up form for an annual two-day course in company and securities law.
+summary: I built and ran the website and sign-up form for an annual two-day course in company and securities law.
+result: Five years of course registrations
 stack: [HTML, CSS, JavaScript, Firebase]
 featured: false
 image: /assets/img/BolagsrattsligtForum.jpg

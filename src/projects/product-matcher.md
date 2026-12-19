@@ -1,7 +1,8 @@
 ---
-title: Cross-store product matching with XGBoost
+title: Matching supermarket products with XGBoost
 date: 2026-11-03
-summary: Matched identical products across Sweden's two biggest grocery chains with a small ML pipeline, then compared 7,659 prices. Coop wins, mostly.
+summary: I labelled 424 products by hand and trained a model to match groceries across ICA and Coop. Which is cheaper? Coop, mostly.
+result: 88.9% precision · 7,659 matched products
 stack: [Python, scikit-learn, XGBoost]
 featured: true
 image: /assets/img/ProductMatcherPriceDifferenceThumb.png   # cropped for the card

@@ -1,0 +1,6 @@
+<section>
+  <h2>Recent writing</h2>
+  {% set posts = collections.posts.slice(0, 2) %}
+  {% include "partials/posts.njk" %}
+  <p class="more"><a href="/blog/">All posts →</a></p>
+</section>

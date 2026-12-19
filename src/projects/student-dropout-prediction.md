@@ -1,7 +1,8 @@
 ---
 title: Student dropout prediction
 date: 2025-05-19
-summary: Trained five classifiers to predict whether a student graduates or drops out, then built a small app so we could ask it about ourselves.
+summary: We trained five classifiers to predict whether a student graduates or drops out, then built a small app so we could ask it about ourselves.
+result: XGBoost · 72% accuracy · 47% dropout recall
 stack: [Python, scikit-learn, XGBoost]
 featured: false
 image: /assets/img/DropoutPredictionClustering.webp   # optional thumbnail in lists

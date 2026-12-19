@@ -1,7 +1,7 @@
 ---
 title: How I use AI in my studies
 date: 2026-10-20
-summary: Here I discuss how I use AI for improved learning at university.
+summary: How I use AI when I'm stuck on an exercise, working on a course project or studying for an exam.
 shortTitle: How I use AI in my studies
 ---
 

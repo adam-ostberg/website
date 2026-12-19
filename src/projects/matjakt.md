@@ -1,7 +1,8 @@
 ---
-title: "Matjakt: the cheapest basket across ~500 grocery stores"
+title: Matjakt — finding the cheapest grocery basket
 date: 2026-06-01
-summary: Built Matjakt, which scrapes prices from around 500 Swedish grocery stores and works out the cheapest way to buy your whole shopping list.
+summary: I built the scraping and ingestion pipeline for Matjakt, which works out the cheapest way to buy your whole shopping list.
+result: 4.3 million prices · 57,000 products · ~500 stores
 stack: [Python, Scrapy, PostgreSQL, React]
 featured: true
 image: /assets/img/Matjakt.webp   # optional thumbnail in lists
