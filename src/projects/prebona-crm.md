@@ -3,7 +3,7 @@ title: The CRM that replaced Salesforce at Prebona
 date: 2026-12-01
 end: present
 summary: I built a CRM that turns meeting notes, emails and PDF quotes into suggested updates for the sales team to review.
-result: Sole developer · Used daily by the sales team
+result: Used daily by the sales team
 stack: [AI agent, TypeScript, React, PostgreSQL, Supabase]
 featured: true
 image: /assets/img/PrebonaCRM.webp
