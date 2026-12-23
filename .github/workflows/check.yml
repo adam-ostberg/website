@@ -1,0 +1,62 @@
+name: Check the website
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm test
+      # Report lab timings separately from deterministic asset-size and layout checks.
+      - name: Capture Lighthouse reports
+        continue-on-error: true
+        run: |
+          mkdir -p test-results
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory _site &
+          server=$!
+          trap 'kill "$server"' EXIT
+          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          for route in / /projects/ /about/ /projects/product-matcher/ /blog/email-your-crm/; do
+            npx --yes lighthouse@13.9.1 "http://127.0.0.1:8765$route" --quiet \
+              --chrome-flags="--headless" --output=html \
+              --output-path="test-results/lighthouse${route//\//_}.html"
+          done
+      - name: Check out the previous site for visual comparison
+        if: github.event_name != 'workflow_dispatch'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+          path: reference
+          persist-credentials: false
+      - name: Build the reference
+        if: github.event_name != 'workflow_dispatch'
+        working-directory: reference
+        run: npm ci && npm run build
+      - name: Compare unchanged pages
+        if: github.event_name != 'workflow_dispatch'
+        run: npm run visual -- reference/_site
+        env:
+          ALLOW_CONTENT_CHANGES: "1"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-reports
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore

@@ -1,3 +1,5 @@
+import schema from "./scripts/schema.js";
+import assets from "./scripts/assets.js";
 import { existsSync } from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import site from "./src/_data/site.json" with { type: "json" };
@@ -6,11 +8,8 @@ export default function (eleventyConfig) {
   // Rewrites absolute URLs when deployed under a sub-path (e.g. user.github.io/repo/).
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
-  // Appended to asset URLs (?v=...) so browsers refetch CSS/JS after each deploy instead of
-  // pairing new HTML with a stale cached stylesheet.
-  eleventyConfig.addGlobalData("assetVersion", () => Date.now().toString(36));
-
-  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addPlugin(assets);
+  eleventyConfig.addFilter("schema", schema);
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
 
   // Newest first. Projects are sorted by `date`, then by `order` if you want to pin some.

@@ -24,6 +24,29 @@
   font-display: swap;
 }
 
+/* Local fallbacks approximate the measured text widths during a cold load.
+   In particular the unadjusted signature would wrap on narrow screens. */
+@font-face {
+  font-family: "Signature fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 600;
+  size-adjust: 70.7%;
+}
+@font-face {
+  font-family: "Plex fallback";
+  unicode-range: U+0000-00FF;
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 100.8%;
+}
+
+@font-face {
+  font-family: "Plex fallback";
+  unicode-range: U+0000-00FF;
+  src: local("Arial"), local("Liberation Sans");
+  font-weight: 500;
+  size-adjust: 103%;
+}
+
 /* ---------- Tokens ---------- */
 :root {
   --page-bg: #e4e8ec;   /* around the content */
@@ -39,9 +62,9 @@
   --note-bar: #5aa9f5;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px rgb(0 0 0 / 0.05);
 
-  --font: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "IBM Plex Sans", "Plex fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --name-font: "Caveat", var(--font);
+  --name-font: "Caveat", "Signature fallback", var(--font);
   --measure: 42rem;
   --thumb-w: 11rem;
   --side-w: 11rem;
@@ -86,6 +109,10 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Match browser chrome to an explicit theme, even when it overrides the system. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
 /* Reserve the scrollbar's space so the sheet doesn't shift between short and long pages. */
 html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 
@@ -129,7 +156,16 @@ p { margin: 0 0 1rem; }
 .intro strong, .project-cards strong { font-weight: 500; font-style: italic; color: var(--heading); }
 
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .prose a, main > p a { text-decoration: underline; }
+}
+@media (pointer: coarse) {
+  /* Grow the hit area outwards without moving the icon or adjacent links. */
+  .theme-toggle { position: relative; }
+  .theme-toggle::after { content: ""; position: absolute; inset: -0.5rem; }
+}
 
 img { max-width: 100%; height: auto; }
 
@@ -170,7 +206,7 @@ main > h1 { margin-bottom: 2rem; }
 .site-header .nosnippet { display: contents; }
 .site-header nav { font-size: 1rem; display: flex; gap: 1.25rem; align-items: center; }
 .site-header nav a { color: var(--muted); }
-.site-header nav a[aria-current="page"] { color: var(--heading); font-weight: 500; }
+.site-header nav a[aria-current] { color: var(--heading); font-weight: 500; }
 /* On narrow screens the navigation can wrap below the name. */
 @media (max-width: 30rem) {
   .site-header { gap: 0.75rem; margin-bottom: 2rem; }
@@ -259,7 +295,7 @@ main > h1 { margin-bottom: 2rem; }
 }
 /* Extra links on a card sit above the stretched title link so they stay clickable. */
 .card-links { position: relative; z-index: 1; width: fit-content; margin-top: 0.6rem; font-size: 0.9375rem; font-weight: 500; }
-.card-link:focus-visible { outline: none; }
+@supports selector(:has(*)) { .card-link:focus-visible { outline: none; } }
 .project-cards > li:has(.card-link:focus-visible) { background-color: var(--card-bg); outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .skills { display: grid; grid-template-columns: max-content 1fr; gap: 0.9rem 1.5rem; margin: 0; align-items: baseline; }

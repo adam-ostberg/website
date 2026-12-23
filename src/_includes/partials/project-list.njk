@@ -7,7 +7,7 @@
   <li{% if classes %} class="{{ classes }}"{% endif %}>
     {%- if p.data.image %}
     <div class="thumb">
-      <img src="{{ p.data.image }}" alt="{{ p.data.imageAlt or '' }}" loading="lazy">
+      <img data-thumbnail src="{{ p.data.image }}" alt="{{ p.data.imageAlt or '' }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
     </div>
     {%- endif %}
     <div>

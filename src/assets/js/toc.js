@@ -5,10 +5,14 @@ const OFFSET = 120; // a heading this close to the top of the window counts as b
 
 // A clicked link (or one in the URL on load) stays marked until the reader scrolls themselves.
 // Short pages can't scroll its heading to the top, so the scroll position alone would pick another one.
-let pinned = links.findIndex((a) => a.hash === location.hash);
+const fromHash = () => links.findIndex((a) => a.hash === location.hash);
+let pinned = fromHash();
+let previous = -1;
+const visible = matchMedia("(min-width: 78rem)");
 
 function update() {
   queued = false;
+  if (!visible.matches) return;
   const max = document.documentElement.scrollHeight - innerHeight;
   let active = pinned;
   if (active < 0 && max > 1) {
@@ -18,19 +22,30 @@ function update() {
     const line = OFFSET + progress * (innerHeight - OFFSET);
     active = headings.findLastIndex((h) => h.getBoundingClientRect().top <= line);
   }
-  links.forEach((a, i) => (i === active ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+  if (previous === active) return;
+  links[previous]?.removeAttribute("aria-current");
+  links[active]?.setAttribute("aria-current", "location");
+  previous = active;
 }
 
 let queued = false;
 const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 
 if (links.length) {
-  links.forEach((a, i) => a.addEventListener("click", () => { pinned = i; update(); }));
+  // Back and Forward change the fragment without clicking a link.
+  addEventListener("hashchange", () => { pinned = fromHash(); schedule(); });
+  links.forEach((a, i) => a.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    pinned = i;
+    schedule();
+  }));
   // Input from the reader releases the pin; the smooth scroll a click starts does not.
   for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
     addEventListener(type, () => { if (pinned >= 0) { pinned = -1; schedule(); } }, { passive: true });
   }
-  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("scroll", () => { if (visible.matches && pinned < 0) schedule(); }, { passive: true });
+  addEventListener("pageshow", schedule);
+  document.fonts.ready.then(schedule);
   addEventListener("resize", schedule, { passive: true });
   update();
 }

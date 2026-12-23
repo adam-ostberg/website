@@ -13,5 +13,16 @@ button.addEventListener("click", () => {
   try { localStorage.setItem("theme", next); } catch (e) {}
   label();
 });
+// A restored document can still have the theme from before the user navigated away.
+function syncTheme() {
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+    else delete root.dataset.theme;
+  } catch {}
+  label();
+}
+addEventListener("pageshow", event => { if (event.persisted) syncTheme(); });
+addEventListener("storage", event => { if (!event.key || event.key === "theme") syncTheme(); });
 systemDark.addEventListener("change", label);
 label();

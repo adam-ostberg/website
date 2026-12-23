@@ -4,7 +4,7 @@
     {%- for e in education %}
     <li{% if e.logo %} class="has-logo"{% endif %}>
       {%- if e.logo %}
-      <span class="org-logo" style="background: {{ e.logoBg }}"><img src="{{ e.logo }}" alt="" width="448" height="502"></span>
+      <span class="org-logo" style="background: {{ e.logoBg }}"><img src="{{ e.logo }}" alt="" loading="lazy" width="448" height="502"></span>
       {%- endif %}
       <div>
         <div class="row">

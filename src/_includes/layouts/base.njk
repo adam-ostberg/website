@@ -8,14 +8,18 @@
   {%- set pageUrl = site.url + page.url %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
+  {%- if page.url == "/404.html" %}
+  <meta name="robots" content="noindex">
+  {%- else %}
   <link rel="canonical" href="{{ pageUrl }}">
+  {%- endif %}
   <meta name="color-scheme" content="light dark">
   {#- Favicon: "AÖ" in Caveat. favicon.ico holds 16/32/48 px; the 192 px PNG is for Google Search, which wants a larger multiple of 48; iOS uses the apple-touch-icon. #}
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {#- Link previews (LinkedIn, Slack, iMessage...). A project uses its own image; other pages share a 1200x630 card. #}
-  <meta property="og:type" content="{{ 'website' if page.url == '/' else 'article' }}">
+  <meta property="og:type" content="{{ 'article' if wide else 'website' }}">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ pageDescription }}">
@@ -23,24 +27,35 @@
   {%- set ogImage = (previewImage or image) | ogImage %}
   {%- set ownImage = ogImage != "/assets/img/og-card.png" %}
   <meta property="og:image" content="{{ site.url }}{{ ogImage }}">
-  {%- if not ownImage %}
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  {%- set dimensions = ogImage | imageSize %}
+  {%- if dimensions %}
+  <meta property="og:image:width" content="{{ dimensions.width }}">
+  <meta property="og:image:height" content="{{ dimensions.height }}">
   {%- endif %}
   <meta property="og:image:alt" content="{{ (imageAlt if ownImage and imageAlt) or (site.name + ', ' + site.tagline) }}">
   <meta name="twitter:card" content="summary_large_image">
+  {%- if page.url != "/404.html" %}
+  <script type="application/ld+json">{{ page | schema(site, pageTitle, pageDescription, ogImage, sideNav, title) | safe }}</script>
+  {%- endif %}
   <script>
     // Apply a saved theme before first paint to avoid a flash.
-    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
   {#- Self-hosted fonts: Caveat (name only) and IBM Plex Sans (everything else). Preloaded so text doesn't flash in the fallback font. #}
-  <link rel="preload" href="/assets/fonts/caveat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v={{ assetVersion }}">
-  <script src="/assets/js/theme.js?v={{ assetVersion }}" defer></script>
-  {%- if wide %}
-  <script src="/assets/js/toc.js?v={{ assetVersion }}" defer></script>
+  <link rel="preload" href="{{ 'caveat-latin-600-normal.woff2' | asset }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'ibm-plex-sans-latin-wght-normal.woff2' | asset }}" as="font" type="font/woff2" crossorigin>
+  {%- if page.url == "/" %}
+  <link rel="preload" href="{{ 'ibm-plex-sans-latin-wght-italic.woff2' | asset }}" as="font" type="font/woff2" crossorigin>
   {%- endif %}
+  <link rel="stylesheet" href="{{ 'style.css' | asset }}">
+  <script src="{{ 'theme.js' | asset }}" defer></script>
+  {%- if wide %}
+  <script src="{{ 'toc.js' | asset }}" defer></script>
+  {%- endif %}
+  {#- Supporting browsers may fetch a local page on sustained hover or touch intent. #}
+  <script type="speculationrules">
+    {"prefetch":[{"source":"document","where":{"selector_matches":"a[href^='/'][href$='/']:not([aria-current])"},"eagerness":"moderate"}]}
+  </script>
 </head>
 <body>
   <div class="page{% if wide %} page--wide{% endif %}">

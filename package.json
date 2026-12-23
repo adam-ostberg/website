@@ -4,9 +4,18 @@
   "type": "module",
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "visual": "node scripts/visual.js",
+    "test": "npm run build && node scripts/check.js",
+    "check": "node scripts/check.js"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.6"
+    "@11ty/eleventy": "3.1.6",
+    "axe-core": "^4.11.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.61.1",
+    "sharp": "^0.34.5",
+    "subset-font": "^2.10.0",
+    "svgo": "^4.1.0"
   }
 }
