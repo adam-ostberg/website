@@ -111,10 +111,8 @@ at 390 and 1440 pixels. It requires exact pixel matches outside resized images.
 When a responsive image source changes, its position and size must match, and
 its mean absolute channel difference must stay below 6 out of 255.
 
-Pull requests and pushes to main compare against the base or previous commit.
-Pages with changed text are saved for review and skipped in the automated
-pixel comparison. Manual deployments run the browser checks without a previous
-commit comparison. GitHub Actions retains the reports for seven days.
+The comparison is a local tool and does not run in GitHub Actions, so intentional
+design changes never block a deploy. Actions retains its reports for seven days.
 Lighthouse reports for five representative routes are informational. Browser
 checks and asset size budgets gate deployment, so variable timing measurements
 on shared runners do not block publishing.
