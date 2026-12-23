@@ -6,7 +6,7 @@ layout: layouts/base.njk
   {#- The portrait is a grid cell beside the opening section (see .portrait in style.css); above the text on phones. #}
   <div class="prose">
     {%- if photo %}
-    <img class="portrait" src="{{ photo }}" alt="{{ photoAlt }}" width="800" height="1000">
+    <img class="portrait" src="{{ photo }}" alt="{{ photoAlt }}" fetchpriority="high">
     {%- endif %}
     {{ content | safe }}
   </div>

@@ -3,10 +3,10 @@
   {%- if page.url != "/" %}<a class="site-name" href="/">{{ site.name }}</a>{% else %}<span></span>{% endif %}
   {#- data-nosnippet keeps "Home Projects Blog About" out of Google's search snippet. Google only honours it on span/div/section, hence the wrapper. #}
   <div class="nosnippet" data-nosnippet>
-  <nav>
+  <nav aria-label="Main">
     {%- for item in site.nav %}
     {%- set active = (page.url == item.url) or (page.url and item.url != "/" and page.url.startsWith(item.url)) %}
-    <a href="{{ item.url }}"{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    <a href="{{ item.url }}"{% if active %} aria-current="{{ 'page' if page.url == item.url else 'true' }}"{% endif %}>{{ item.label }}</a>
     {%- endfor %}
     <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
