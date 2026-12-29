@@ -4,171 +4,196 @@
 <meta charset="utf-8">
 <title>Adam Östberg — CV</title>
 <!--
-  Source for src/static/Adam_Ostberg_CV_2026.pdf. Not part of the Eleventy build (input is src/).
-  Render with:
+  Render from the repository root, separately from Eleventy:
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
     --print-to-pdf=src/static/Adam_Ostberg_CV_2026.pdf cv/cv.html
+  cp src/static/Adam_Ostberg_CV_2026.pdf cv/
 -->
 <style>
+  /* Based on Latin Modern 2.005 (see fonts/README.md) */
   @font-face {
-    font-family: "Caveat";
-    src: url("../src/assets/fonts/caveat-latin-600-normal.woff2") format("woff2");
-    font-weight: 600;
+    font-family: "CV Roman";
+    src: url("fonts/CVRoman-Regular.woff2");
   }
-  @page { size: A4; margin: 15mm 16mm 13mm; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --fg: #1f2328;
-    --muted: #6e7781;
-    --rule: #d0d7de;
-    --link: #1a56db;
+  @font-face {
+    font-family: "CV Roman";
+    src: url("fonts/CVRoman-Bold.woff2");
+    font-weight: bold;
   }
+  @font-face {
+    font-family: "CV Roman";
+    src: url("fonts/CVRoman-Italic.woff2");
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "CV Roman Caps";
+    src: url("fonts/CVRomanCaps-Regular.woff2");
+  }
+
+  @page { size: A4; margin: 14mm 17mm; }
+  * { margin: 0; padding: 0; }
   body {
-    font: 10pt/1.42 "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    color: var(--fg);
-    -webkit-print-color-adjust: exact;
+    font: 10.5pt/1.32 "CV Roman", "Times New Roman", serif;
+    font-variant-ligatures: none;
   }
-  a { color: var(--link); text-decoration: none; }
-
-  header { padding-bottom: 10pt; }
-  h1 { font: 600 30pt/1 "Caveat", cursive; margin-bottom: 7pt; }
-  .tagline { color: var(--muted); font-size: 10.5pt; margin-bottom: 5pt; }
-  .contact a { margin-right: 18pt; font-weight: 500; }
-
-  section {
-    display: grid;
-    grid-template-columns: 70pt 1fr;
-    border-top: 1px solid var(--rule);
-    padding: 9pt 0;
+  @media screen {
+    body { max-width: 176mm; margin: 14mm auto; padding: 0 1rem; }
   }
-  section > h2 {
-    font-size: 7.4pt;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding-top: 2pt;
+  a {
+    color: inherit;
+    text-decoration-thickness: 0.4pt;
+    text-underline-offset: 2pt;
   }
-  .entry + .entry { margin-top: 8pt; }
-  .head { display: flex; justify-content: space-between; gap: 12pt; }
-  .head .title { flex: 1; min-width: 0; }
-  .head .title b { font-weight: 600; }
-  .head .title span { color: var(--muted); }
-  .head .meta { color: var(--muted); white-space: nowrap; }
-  .head .meta a { color: var(--link); }
-  ul { list-style: none; }
-  li { padding-left: 11pt; text-indent: -11pt; }
-  li::before { content: "– "; display: inline-block; width: 11pt; text-indent: 0; }
+  header { text-align: center; }
+  h1 { font: 28pt/1.1 "CV Roman Caps", serif; margin-bottom: 3pt; }
+  .contact { margin-top: 2pt; font-size: 10pt; }
+  .contact a { margin: 0 4pt; text-decoration: none; }
 
-  .skills { display: grid; grid-template-columns: 88pt 1fr; row-gap: 0.5pt; }
-  .skills dt { font-weight: 600; }
+  h2 {
+    font: 13pt/1.15 "CV Roman Caps", serif;
+    border-bottom: 0.5pt solid;
+    padding-bottom: 1.5pt;
+    margin: 11pt 0 5pt;
+  }
+  .entry { break-inside: avoid; }
+  .entry + .entry { margin-top: 7pt; }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8pt;
+    margin-bottom: 1pt;
+  }
+  .dates { white-space: nowrap; }
+  ul { padding-left: 15pt; }
+  li { padding-left: 1pt; }
+  li::marker { font-size: 0.85em; }
+  .skills { display: grid; grid-template-columns: max-content 1fr; column-gap: 13pt; }
+  dt { font-weight: bold; }
 </style>
 </head>
 <body>
 
 <header>
   <h1>Adam Östberg</h1>
-  <p class="tagline">MSc Computer Science student at KTH · Stockholm, Sweden</p>
+  <p>MSc Computer Science student at KTH · Stockholm, Sweden</p>
   <p class="contact">
-    <a href="mailto:adam@adamostberg.com">adam@adamostberg.com</a>
-    <a href="https://adamostberg.com">adamostberg.com</a>
-    <a href="https://github.com/adam-ostberg">github.com/adam-ostberg</a>
+    <a href="mailto:adam@adamostberg.com">adam@adamostberg.com</a> ·
+    <a href="https://adamostberg.com">adamostberg.com</a> ·
+    <a href="https://github.com/adam-ostberg">github.com/adam-ostberg</a> ·
     <a href="https://www.linkedin.com/in/adam-%C3%B6stberg-63a009263">LinkedIn</a>
   </p>
 </header>
 
 <section>
   <h2>Education</h2>
-  <div>
-    <div class="entry">
-      <div class="head"><div class="title"><b>MSc Computer Science</b> <span>· KTH Royal Institute of Technology</span></div><div class="meta">2026 – 2028</div></div>
-      <p>Data Science track, ML specialisation. Year four of the five-year civilingenjör programme.</p>
+  <div class="entry">
+    <div class="head">
+      <p><b>MSc Computer Science</b>, <i>KTH Royal Institute of Technology</i></p>
+      <span class="dates">2026 – 2028</span>
     </div>
-    <div class="entry">
-      <div class="head"><div class="title"><b>BSc Media Technology</b> <span>· KTH Royal Institute of Technology</span></div><div class="meta">2023 – 2026</div></div>
-      <p>Programming, mathematics and interaction design. Thesis: Matjakt.</p>
+    <p>Data Science track, specialising in machine learning. Year four of the five-year civilingenjör programme.</p>
+  </div>
+  <div class="entry">
+    <div class="head">
+      <p><b>BSc Media Technology</b>, <i>KTH Royal Institute of Technology</i></p>
+      <span class="dates">2023 – 2026</span>
     </div>
+    <p>Studied programming, mathematics and interaction design. Built Matjakt for my bachelor’s thesis.</p>
   </div>
 </section>
 
 <section>
   <h2>Experience</h2>
-  <div>
-    <div class="entry">
-      <div class="head"><div class="title"><b>Consultant, AI &amp; Software</b> <span>· Prebona AB</span></div><div class="meta">Oct 2026 – present</div></div>
-      <ul>
-        <li>Sole developer of a CRM that replaced Salesforce, used daily by Prebona's sales team.</li>
-        <li>Built an agentic AI layer that turns meeting notes, emails and PDF quotes into suggested CRM updates for a salesperson to review.</li>
-        <li>Designed it to be safe with customer data: the AI only suggests, shows the source behind each change, and sees only what the salesperson can.</li>
-        <li>Earlier at Prebona: B2B prospecting in Lisbon, Jun – Aug 2023.</li>
-      </ul>
+  <div class="entry">
+    <div class="head">
+      <p><b>Consultant, AI &amp; Software</b>, <i>Prebona AB</i></p>
+      <span class="dates">Oct 2026 – present</span>
     </div>
-    <div class="entry">
-      <div class="head"><div class="title"><b>Data Annotation Intern</b> <span>· Stealth AI startup</span></div><div class="meta">Aug 2026 – present</div></div>
-      <ul>
-        <li>Annotate video for real-time ML models, review annotations and help evaluate the models.</li>
-      </ul>
+    <ul>
+      <li>Sole developer of a CRM that replaced Salesforce. Prebona’s sales team uses it daily.</li>
+      <li>Built an AI agent that suggests CRM updates from meeting notes, emails and PDF quotes.</li>
+      <li>Restricted the agent to records the salesperson can access. Each suggestion shows its source for review.</li>
+      <li>Previously researched and contacted prospective B2B clients in Lisbon, Jun – Aug 2023.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head">
+      <p><b>Data Annotation Intern</b>, <i>Stealth AI startup</i></p>
+      <span class="dates">Aug 2026 – present</span>
     </div>
-    <div class="entry">
-      <div class="head"><div class="title"><b>Web Developer</b> <span>· Bolagsrättsligt Forum</span></div><div class="meta">2021 – 2026</div></div>
-      <ul>
-        <li>Built and ran <a href="https://www.bolagsrattsligtforum.se/">bolagsrattsligtforum.se</a>, with course pages and registration, for five years.</li>
-      </ul>
+    <ul>
+      <li>Annotate video for real-time ML models, review annotations and help evaluate the models.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head">
+      <p><b>Web Developer</b>, <i>Bolagsrättsligt Forum</i></p>
+      <span class="dates">2021 – 2026</span>
     </div>
+    <ul>
+      <li>Built and ran <a href="https://www.bolagsrattsligtforum.se/">bolagsrattsligtforum.se</a> for five years, including course pages and online registration.</li>
+    </ul>
   </div>
 </section>
 
 <section>
   <h2>Projects</h2>
-  <div>
-    <div class="entry">
-      <div class="head"><div class="title"><b>Cross-store product matching</b> <span>· personal project, 2026</span></div><div class="meta"><a href="https://github.com/adam-ostberg/product-matcher">GitHub</a></div></div>
-      <ul>
-        <li>Matched ICA and Coop products without shared barcodes using TF-IDF and XGBoost: 0.89 precision vs 0.64 for a TF-IDF baseline on a held-out split of 424 hand-labelled products.</li>
-        <li>Cross-validated grouped by product to avoid leakage; tuned the threshold for precision.</li>
-        <li>Across 7,659 matched products, Coop was cheaper on 49% and ICA on 24%.</li>
-      </ul>
+  <div class="entry">
+    <div class="head">
+      <p><b>Cross-store product matching</b>, <i>Personal project</i> · <a href="https://github.com/adam-ostberg/product-matcher">GitHub</a></p>
+      <span class="dates">2026</span>
     </div>
-    <div class="entry">
-      <div class="head"><div class="title"><b>Matjakt</b> <span>· bachelor's thesis with three classmates, 2026</span></div><div class="meta"><a href="https://matjakt.org/">matjakt.org</a></div></div>
-      <ul>
-        <li>Finds the cheapest shopping basket across ~500 ICA and Coop stores from 4.3M prices.</li>
-        <li>Built the Scrapy/Playwright scrapers and the Postgres ingestion pipeline.</li>
-        <li>19 of 20 study participants said it could lower their grocery bill. Shown at Tekniska museet.</li>
-      </ul>
+    <ul>
+      <li>Matched ICA and Coop products without shared barcodes using TF-IDF and XGBoost.</li>
+      <li>Labelled 424 products by hand. Grouped matches by product in cross-validation to prevent leakage.</li>
+      <li>Tuned the threshold for precision, reaching 0.89 on 109 held-out products vs. 0.64 for TF-IDF alone.</li>
+      <li>Across 7,659 matched products, Coop was cheaper on 49% and ICA on 24%.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="head">
+      <p><b>Matjakt</b>, <i>Bachelor’s thesis with three classmates</i> · <a href="https://matjakt.org/">matjakt.org</a></p>
+      <span class="dates">2026</span>
     </div>
+    <ul>
+      <li>Built the Scrapy and Playwright scrapers and PostgreSQL pipeline for 4.3 million grocery prices.</li>
+      <li>Matjakt finds the cheapest shopping basket across approximately 500 ICA and Coop stores.</li>
+      <li>Presented Matjakt at Tekniska museet. In a user study, 19 of 20 said it could cut their grocery bill.</li>
+    </ul>
   </div>
 </section>
 
 <section>
   <h2>Leadership</h2>
-  <div>
-    <div class="entry">
-      <div class="head"><div class="title"><b>Co-Director, “Getmannen”</b> <span>· Media Technology Chapter, KTH</span></div><div class="meta">2025 – 2026</div></div>
-      <p>Co-directed the chapter's yearly film with a team of about 20 people.</p>
+  <div class="entry">
+    <div class="head">
+      <p><b>Co-Director, “Getmannen”</b>, <i>Media Technology Chapter, KTH</i></p>
+      <span class="dates">2025 – 2026</span>
     </div>
-    <div class="entry">
-      <div class="head"><div class="title"><b>Corporate Relations Manager</b> <span>· Medias Branschdag, KTH</span></div><div class="meta">Sep 2024 – Jun 2025</div></div>
-      <p>Managed relations with the companies at the Media Technology career fair.</p>
+    <p>Co-directed the chapter’s annual film with a team of about 20 people.</p>
+  </div>
+  <div class="entry">
+    <div class="head">
+      <p><b>Corporate Relations Manager</b>, <i>Medias Branschdag, KTH</i></p>
+      <span class="dates">Sep 2024 – Jun 2025</span>
     </div>
+    <p>Managed relations with the companies at the Media Technology career fair.</p>
   </div>
 </section>
 
 <section>
-  <h2>Skills</h2>
+  <h2>Skills and Interests</h2>
   <dl class="skills">
     <dt>Programming</dt><dd>Python, SQL, C++, C#, JavaScript/TypeScript</dd>
     <dt>ML and AI</dt><dd>scikit-learn, XGBoost, pandas, NumPy, LLM APIs, tool calling</dd>
     <dt>Web</dt><dd>React, Next.js, Three.js, Supabase, Firebase, PostgreSQL</dd>
     <dt>Tools</dt><dd>Git, Docker, Scrapy, Playwright, Cloudflare Workers, Unity, Claude Code</dd>
     <dt>Languages</dt><dd>Swedish (native), English (fluent)</dd>
-    <dt>Driver's licence</dt><dd>B (manual)</dd>
+    <dt>Driver’s licence</dt><dd>B (manual)</dd>
+    <dt>Robotics</dt><dd>Built a combat robot that placed second in a national school tournament.</dd>
+    <dt>Interests</dt><dd>Skiing, gym, poker</dd>
   </dl>
-</section>
-
-<section>
-  <h2>Also</h2>
-  <p>Built a combat robot that placed second in a national school tournament. Skiing, gym, poker.</p>
 </section>
 
 </body>
